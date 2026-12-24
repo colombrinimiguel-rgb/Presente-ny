@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Nycolle 🤍 – Feliz Natal</title>
+  <style>
+    :root {
+      --rosa: #f8c8d4;
+      --rosa-escuro: #c45c7a;
+      --rosa-medio: #e89bb0;
+      --creme: #fff8f5;
+      --texto: #4a2c3a;
+      --dourado: #d4a574;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: linear-gradient(180deg, #fff0f3 0%, #ffe4ec 40%, #fff8f5 100%);
+      color: var(--texto);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .hearts {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      font-size: 18px;
+      opacity: 0.25;
+      animation: float 12s infinite ease-in-out;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.3; }
+      90% { opacity: 0.2; }
+      100% { transform: translateY(-10vh) rotate(20deg); opacity: 0; }
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 60px 20px 40px;
+    }
+    .hero .date {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      color: var(--dourado);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      color: #3d2430;
+    }
+    .hero .subtitle {
+      font-size: 1.05rem;
+      color: #7a4a5c;
+      margin-bottom: 36px;
+    }
+    .btn-open {
+      display: inline-block;
+      background: var(--rosa-escuro);
+      color: white;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 6px 20px rgba(196, 92, 122, 0.35);
+    }
+    .btn-open:hover {
+      background: #a84866;
+      transform: translateY(-2px);
+    }
+    /* Player fixo */
+    .player-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      border-radius: 50px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      z-index: 100;
+      min-width: 280px;
+      max-width: 90vw;
+    }
+    .player-bar button {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: var(--rosa-escuro);
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .player-info {
+      flex: 1;
+      overflow: hidden;
+    }
+    .player-info .title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .player-info .artist {
+      font-size: 0.75rem;
+      color: #888;
+    }
+    .player-bar .next {
+      background: transparent;
+      color: var(--rosa-escuro);
+      font-size: 1.3rem;
+      width: 32px;
+    }
+    /* Sections */
+    section {
+      margin: 60px 0;
+      padding: 0 10px;
+    }
+    section h2 {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+      color: #3d2430;
+    }
+    section .section-sub {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #8a5a6a;
+      margin-bottom: 32px;
+    }
+    /* História */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      border-left: 2px solid var(--rosa-medio);
+    }
+    .timeline-item {
+      margin-bottom: 36px;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -35px;
+      top: 6px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--rosa-escuro);
+      border: 3px solid white;
+      box-shadow: 0 0 0 2px var(--rosa-medio);
+    }
+    .timeline-item .label {
+      font-size: 0.8rem;
+      color: var(--dourado);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .timeline-item p {
+      font-size: 1.05rem;
+    }
+    /* Galeria */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 500px) {
+      .gallery { grid-template-columns: repeat(3, 1fr); }
+    }
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+    .gallery img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 25px rgba(196, 92, 122, 0.25);
+    }
+    /* Motivos */
+    .reasons {
+      display: grid;
+      gap: 16px;
+    }
+    .reason {
+      background: white;
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+    }
+    .reason .num {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      background: var(--rosa);
+      color: var(--rosa-escuro);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .reason p {
+      font-size: 1.02rem;
+      padding-top: 4px;
+    }
+    /* Natal */
+    .natal {
+      text-align: center;
+      background: white;
+      border-radius: 24px;
+      padding: 40px 28px;
+      box-shadow: 0 8px 30px rgba(196, 92, 122, 0.1);
+    }
+    .natal h2 {
+      margin-bottom: 16px;
+    }
+    .natal p {
+      font-size: 1.1rem;
+      max-width: 480px;
+      margin: 0 auto 12px;
+    }
+    .final-heart {
+      font-size: 2.5rem;
+      margin-top: 24px;
+    }
+
+    /* Carta especial */
+    .carta-marvel {
+      background: linear-gradient(145deg, #fff 0%, #fff5f7 100%);
+      border: 1px solid #f3d6df;
+      border-radius: 24px;
+      padding: 34px 30px;
+      box-shadow: 0 8px 30px rgba(196, 92, 122, 0.09);
+    }
+    .carta-marvel h2 { margin-bottom: 8px; }
+    .carta-marvel .section-sub { margin-bottom: 26px; }
+    .carta-marvel p {
+      font-size: 1.04rem;
+      line-height: 1.85;
+      text-align: left;
+      margin: 0 0 19px;
+    }
+    .carta-marvel p:last-child {
+      text-align: center;
+      color: var(--rosa-escuro);
+      font-weight: 600;
+      margin: 26px 0 0;
+    }
+    @media (max-width: 480px) {
+      .carta-marvel { padding: 28px 21px; }
+      .carta-marvel p { font-size: 1rem; }
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 12px;
+    }
+    .lightbox .close {
+      position: absolute;
+      top: 20px; right: 24px;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    /* Playlist visual */
+    .playlist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .song-btn {
+      background: white;
+      border: 1px solid #f0d0d8;
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+    }
+    .song-btn:hover, .song-btn.active {
+      background: #fff0f3;
+      border-color: var(--rosa-escuro);
+    }
+    .song-btn .play-icon {
+      width: 36px; height: 36px;
+      background: var(--rosa-escuro);
+      color: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+    }
+    .song-btn .info .name { font-weight: 600; font-size: 0.95rem; }
+    .song-btn .info .artist { font-size: 0.8rem; color: #888; }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="container">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="date">25 de dezembro de 2026</div>
+      <h1>Para a<br>mulher da<br>minha vida</h1>
+      <p class="subtitle">com todo o amor que cabe no peito de Seu Bo ♡</p>
+      <button class="btn-open" onclick="document.getElementById('historia').scrollIntoView({behavior:'smooth'})">
+        Abrir com carinho ♡
+      </button>
+    </div>
+
+    <!-- MÚSICAS -->
+    <section>
+      <h2>Nossa trilha sonora</h2>
+      <p class="section-sub">Toque pra ouvir</p>
+      <div class="playlist" id="playlist">
+        <button class="song-btn" data-src="ocean-eyes-acoustic.mp3" data-title="ocean eyes (acoustic)" data-artist="Billie Eilish">
+          <div class="play-icon">▶</div>
+          <div class="info"><div class="name">ocean eyes (acoustic)</div><div class="artist">Billie Eilish</div></div>
+        </button>
+        <button class="song-btn" data-src="birds-of-a-feather.mp3" data-title="Birds of a Feather" data-artist="Billie Eilish">
+          <div class="play-icon">▶</div>
+          <div class="info"><div class="name">Birds of a Feather</div><div class="artist">Billie Eilish</div></div>
+        </button>
+        <button class="song-btn" data-src="lovely.mp3" data-title="lovely" data-artist="Billie Eilish, Khalid">
+          <div class="play-icon">▶</div>
+          <div class="info"><div class="name">lovely</div><div class="artist">Billie Eilish, Khalid</div></div>
+        </button>
+        <button class="song-btn" data-src="i-love-you.mp3" data-title="i love you" data-artist="Billie Eilish">
+          <div class="play-icon">▶</div>
+          <div class="info"><div class="name">i love you</div><div class="artist">Billie Eilish</div></div>
+        </button>
+        <button class="song-btn" data-src="wildflower.mp3" data-title="WILDFLOWER" data-artist="Billie Eilish">
+          <div class="play-icon">▶</div>
+          <div class="info"><div class="name">WILDFLOWER</div><div class="artist">Billie Eilish</div></div>
+        </button>
+        <button class="song-btn" data-src="ocean-eyes.mp3" data-title="ocean eyes" data-artist="Billie Eilish">
+          <div class="play-icon">▶</div>
+          <div class="info"><div class="name">ocean eyes</div><div class="artist">Billie Eilish</div></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- HISTÓRIA -->
+    <section id="historia">
+      <h2>Nossa história</h2>
+      <p class="section-sub">Do “quem é?” até “eu quero”</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="label">29 de junho de 2026</div>
+          <p>Você apareceu. Eu perguntei “quem é?” e no fundo já sabia a resposta que eu queria ouvir: o amor da minha vida.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="label">Ainda no mesmo dia</div>
+          <p>Eu disse que genuinamente estava gostando de você. Que conversava e me pegava sorrindo pro celular. Você respondeu com um “eu quero” que mudou tudo.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="label">A pergunta</div>
+          <p>“Quer ser minha primeira namorada, meu amor?” E você, com a coragem e a doçura que só você tem, disse: Eu quero.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="label">Desde então</div>
+          <p>Você virou Minha Bo. Eu virei seu. A gente prometeu cuidar um do outro. E tem cumprido, mesmo quando a distância dói.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="label">Hoje</div>
+          <p>Eu só quero te abraçar e cuidar de você.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOTOS -->
+    <section>
+      <h2>Nossos momentos</h2>
+      <p class="section-sub">Pedacinhos de nós · toque pra ampliar</p>
+      <div class="gallery" id="gallery">
+        <!-- fotos inseridas via JS -->
+      </div>
+    </section>
+
+    <!-- MOTIVOS -->
+    <section>
+      <h2>Verdades</h2>
+      <p class="section-sub">Por que eu te amo</p>
+      <div class="reasons">
+        <div class="reason"><div class="num">01</div><p>Porque você me faz sorrir pro celular sem nem perceber.</p></div>
+        <div class="reason"><div class="num">02</div><p>Porque você é fofa, simpática, linda e gosta de várias coisas que eu gosto também.</p></div>
+        <div class="reason"><div class="num">03</div><p>Porque você me deixa ser seu e de mais ninguém.</p></div>
+        <div class="reason"><div class="num">04</div><p>Porque você prometeu cuidar de mim e eu prometi cuidar de você — e a gente está cumprindo.</p></div>
+        <div class="reason"><div class="num">05</div><p>Porque mesmo longe você continua sendo meu porto seguro.</p></div>
+        <div class="reason"><div class="num">06</div><p>Porque você é a garota dos meus sonhos. Juro pra ti.</p></div>
+      </div>
+    </section>
+
+
+    <!-- CARTA ESPECIAL -->
+    <section>
+      <div class="carta-marvel">
+        <h2>Em todos os universos, minha Bo ♡</h2>
+        <p class="section-sub">Uma lembrança do nosso começo e de tudo que ainda viveremos</p>
+        <p>Minha Bo, sabe uma coisa que acho muito bonita? É lembrar de como tudo começou entre nós. Quem diria que aquele nosso primeiro encontro, para assistir a um filme do Homem-Aranha, se tornaria uma lembrança que eu guardaria com tanto carinho? Às vezes fico imaginando como seria voltar naquele dia, sabendo de tudo que ainda viveríamos, e poder olhar para você com a certeza de que eu estava prestes a conhecer alguém que se tornaria tão importante para mim.</p>
+        <p>Você sabe o quanto gosta desse universo da Marvel, mas acho que, sem perceber, acabou me fazendo enxergar o nosso próprio universo de uma maneira diferente. Se eu pudesse escolher qualquer poder, não escolheria voar, ficar invisível ou ter alguma das habilidades dos heróis que você tanto gosta. Acho que escolheria poder parar o tempo, só para ter um pouquinho mais de cada momento ao seu lado.</p>
+        <p>E se existissem infinitas realidades, como nos filmes, espero que em todas elas eu tivesse a sorte de encontrar você. Talvez em algumas nossas histórias fossem diferentes, talvez nossos caminhos demorassem um pouquinho mais para se cruzar, mas eu gostaria de acreditar que, de alguma maneira, ainda daríamos um jeito de nos encontrar.</p>
+        <p>Meu amor, não precisamos salvar o mundo, enfrentar vilões ou ter superpoderes para viver uma história extraordinária. Para mim, já é extraordinário poder chamar você de minha Bo, dividir meus dias com você e imaginar todas as coisas que ainda vamos viver. E, se algum dia nossa história virar uma lembrança distante, espero que seja daquelas que dão vontade de voltar no tempo só para viver tudo novamente.</p>
+        <p>Afinal, entre tantos universos, tantos heróis e tantas histórias, a minha favorita sempre vai ser a nossa. ❤️</p>
+      </div>
+    </section>
+
+    <!-- NATAL -->
+    <section>
+      <div class="natal">
+        <h2>Neste Natal</h2>
+        <p>Mesmo longe…</p>
+        <p>Feliz Natal, meu amor.</p>
+        <p>Eu queria tanto passar esse Natal e o Ano Novo do seu lado. Queria acordar com você, te beijar de manhã e te abraçar a noite inteira.</p>
+        <p>Mas enquanto a distância ainda existe, eu deixo aqui um pedacinho de mim pra você: nossas fotos, nossas músicas e todo o meu amor.</p>
+        <p style="margin-top:20px; font-style:italic;">Te amo mais do que qualquer distância consegue medir.</p>
+        <div class="final-heart">🤍</div>
+        <p style="margin-top:8px; font-size:0.95rem; color:#8a5a6a;">Com todo o carinho do mundo,<br><strong>Seu Bo</strong></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Player fixo -->
+  <div class="player-bar" id="playerBar" style="display:none;">
+    <button id="playPauseBtn">▶</button>
+    <div class="player-info">
+      <div class="title" id="nowTitle">—</div>
+      <div class="artist" id="nowArtist">—</div>
+    </div>
+    <button class="next" id="nextBtn">⏭</button>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="close" onclick="closeLightbox()">×</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <audio id="audio"></audio>
+
+  <script>
+    // Corações flutuantes
+    const heartsContainer = document.getElementById('hearts');
+    const hearts = ['♡','♥','❥','💕'];
+    for (let i = 0; i < 18; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = hearts[i % hearts.length];
+      h.style.left = Math.random() * 100 + '%';
+      h.style.animationDuration = (8 + Math.random() * 10) + 's';
+      h.style.animationDelay = (Math.random() * 8) + 's';
+      heartsContainer.appendChild(h);
+    }
+
+    // Galeria
+    const gallery = document.getElementById('gallery');
+    for (let i = 1; i <= 18; i++) {
+      const img = document.createElement('img');
+      img.src = `foto${i}.jpg`;
+      img.alt = `Momento ${i}`;
+      img.loading = 'lazy';
+      img.onclick = () => openLightbox(img.src);
+      gallery.appendChild(img);
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+    document.getElementById('lightbox').onclick = (e) => {
+      if (e.target.id === 'lightbox') closeLightbox();
+    };
+
+    // Player
+    const audio = document.getElementById('audio');
+    const playerBar = document.getElementById('playerBar');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const nowTitle = document.getElementById('nowTitle');
+    const nowArtist = document.getElementById('nowArtist');
+    const songBtns = document.querySelectorAll('.song-btn');
+    let currentIndex = -1;
+
+    function playSong(index) {
+      const btn = songBtns[index];
+      if (!btn) return;
+      currentIndex = index;
+      audio.src = btn.dataset.src;
+      nowTitle.textContent = btn.dataset.title;
+      nowArtist.textContent = btn.dataset.artist;
+      playerBar.style.display = 'flex';
+      audio.play();
+      playPauseBtn.textContent = '❚❚';
+      songBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    songBtns.forEach((btn, i) => {
+      btn.addEventListener('click', () => playSong(i));
+    });
+
+    playPauseBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play();
+        playPauseBtn.textContent = '❚❚';
+      } else {
+        audio.pause();
+        playPauseBtn.textContent = '▶';
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      const next = (currentIndex + 1) % songBtns.length;
+      playSong(next);
+    });
+
+    audio.addEventListener('ended', () => {
+      const next = (currentIndex + 1) % songBtns.length;
+      playSong(next);
+    });
+
+    audio.addEventListener('play', () => playPauseBtn.textContent = '❚❚');
+    audio.addEventListener('pause', () => playPauseBtn.textContent = '▶');
+  </script>
+</body>
+</html>
